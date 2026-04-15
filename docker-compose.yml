@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  sql-server:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=BetStrike_2026!
+    ports:
+      - "1433:1433"
+
+  results-api:
+    build:
+      context: .
+      dockerfile: BetStrike.Results.API/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sql-server;Database=Apostas;User Id=sa;Password=BetStrike_2026!;TrustServerCertificate=True;
+    depends_on:
+      - sql-server
